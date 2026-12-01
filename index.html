@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <style>
+  <!-- <style>
     :root {
       --navy: #48477f;
       --navy-2: #5a5990;
@@ -1098,6 +1099,8 @@
     .food-card {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       min-height: 165px;
       background: var(--soft);
       border-radius: 18px;
@@ -1115,8 +1118,9 @@
     .food-info {
       position: relative;
       z-index: 2;
-      width: 65%;
-      padding-right: 50px
+      flex: 1 1 0;
+      min-width: 0;
+      padding-right: 4px
     }
 
     .food-no {
@@ -1154,11 +1158,10 @@
     }
 
     .food-photo {
-      position: absolute;
-      right: -30px;
-      bottom: -35px;
-      width: 60%;
-      height: 100%;
+      flex: 0 0 40%;
+      max-width: 240px;
+      align-self: flex-end;
+      margin: 0 -20px -16px 0;
       display: flex;
       align-items: flex-end;
       justify-content: flex-end;
@@ -1168,7 +1171,8 @@
     .food-photo img {
       max-width: 100%;
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 170px;
       object-fit: contain;
       object-position: right bottom;
       mix-blend-mode: multiply
@@ -1626,7 +1630,8 @@
       .client-area {
         gap: 35px
       }
-.vision>div {
+
+      .vision>div {
         width: 100%;
         max-width: 760px;
         display: flex;
@@ -2046,14 +2051,15 @@
       }
 
       .food-card {
-        min-height: 110px;
-        border-radius: 15px;
-        padding-left: 13px
+        gap: 10px;
+        padding: 12px 0 12px 13px;
       }
 
       .food-info {
-        width: 68%
+        flex: 1 1 0;
+        min-width: 0;
       }
+
 
       .food-card h4 {
         font-size: 13px
@@ -2071,8 +2077,18 @@
       }
 
       .food-photo {
-        width: 160%
+        flex: 0 0 34%;
+        max-width: 34%;
+        margin: 0;
+        padding-right: 8px;
       }
+
+
+      .food-photo img {
+        width: 120%;
+        max-height: 110px;
+      }
+
 
       .raw-gallery {
         grid-template-columns: 1fr 1fr;
@@ -2467,430 +2483,435 @@
         transform: none
       }
     }
+
     /* ===== KLIEN & TESTIMONI: TENGAH & VERTIKAL ===== */
-.client-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 80px;
-}
+    .client-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 80px;
+    }
 
-.client-area>div {
-  width: 100%;
-  max-width: 620px;
-  display: flex;
-  flex-direction: column;
-  align-items: left;
-  text-align: left;
-}
+    .client-area>div {
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: left;
+      text-align: left;
+    }
 
-.client-area .section-copy {
-  margin: 18px auto 0;
-  max-width: 560px;
-}
+    .client-area .section-copy {
+      margin: 18px auto 0;
+      max-width: 560px;
+    }
 
-.client-area .testimonial-slider {
-  width: 100%;
-  margin-top: 28px;
-}
+    .client-area .testimonial-slider {
+      width: 100%;
+      margin-top: 28px;
+    }
 
-/* Teks dalam kartu testimoni tetap rata kiri agar mudah dibaca */
-.client-area .testimonial-slide {
-  text-align: left;
-}
+    /* Teks dalam kartu testimoni tetap rata kiri agar mudah dibaca */
+    .client-area .testimonial-slide {
+      text-align: left;
+    }
 
-/* Jarak antara kartu klien di layar kecil */
-@media (max-width: 565px) {
-  .client-area {
-    gap: 60px;
-  }
-}
-/* ===== LEGALITAS: TENGAH & VERTIKAL ===== */
-.legal-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 70px;
-}
+    /* Jarak antara kartu klien di layar kecil */
+    @media (max-width: 565px) {
+      .client-area {
+        gap: 60px;
+      }
+    }
 
-.legal-grid>div {
-  width: 100%;
-  max-width: 680px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
+    /* ===== LEGALITAS: TENGAH & VERTIKAL ===== */
+    .legal-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 70px;
+    }
 
-.legal-grid .section-copy {
-  margin: 18px auto 0;
-  max-width: 600px;
-}
+    .legal-grid>div {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
 
-.legal-grid .certificates {
-  width: 100%;
-  max-width: 560px;
-  margin-top: 30px;
-}
+    .legal-grid .section-copy {
+      margin: 18px auto 0;
+      max-width: 600px;
+    }
 
-.legal-grid .legal-points {
-  width: 100%;
-  margin-top: 0;
-  text-align: left;
-}
+    .legal-grid .certificates {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 30px;
+    }
 
-.legal-grid .legal-quote {
-  margin-top: 25px;
-}
+    .legal-grid .legal-points {
+      width: 100%;
+      margin-top: 0;
+      text-align: left;
+    }
 
-/* ===== VISI & MISI: TENGAH & VERTIKAL ===== */
-.vision {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 70px;
-  margin-top: 85px;
-}
+    .legal-grid .legal-quote {
+      margin-top: 25px;
+    }
 
-.vision>div {
-  width: 100%;
-  max-width: 760px;
-  display: flex;
-  flex-direction: column;
-  align-items: left;
-  text-align: left;
-}
+    /* ===== VISI & MISI: TENGAH & VERTIKAL ===== */
+    .vision {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 70px;
+      margin-top: 85px;
+    }
 
-.vision .vision-intro p {
-  margin: 0 auto;
-  max-width: 600px;
-}
+    .vision>div {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: left;
+      text-align: left;
+    }
 
-.vision .mission-section {
-  width: 100%;
-}
+    .vision .vision-intro p {
+      margin: 0 auto;
+      max-width: 600px;
+    }
 
-.vision .mission-title {
-  text-align: center;
-}
+    .vision .mission-section {
+      width: 100%;
+    }
 
-/* Isi kartu misi tetap rata kiri agar mudah dibaca */
-.vision .mission-card {
-  text-align: left;
-}
+    .vision .mission-title {
+      text-align: center;
+    }
 
-/* Jarak antar bagian di layar kecil */
-@media (max-width: 565px) {
-  .legal-grid {
-    gap: 50px;
-  }
+    /* Isi kartu misi tetap rata kiri agar mudah dibaca */
+    .vision .mission-card {
+      text-align: left;
+    }
 
-  .vision {
-    gap: 50px;
-    margin-top: 60px;
-  }
-}
-/* ===== KENAPA MEMILIH SBU (ABOUT-GRID): TENGAH & VERTIKAL ===== */
-.about-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 70px;
-}
+    /* Jarak antar bagian di layar kecil */
+    @media (max-width: 565px) {
+      .legal-grid {
+        gap: 50px;
+      }
 
-.about-grid>div {
-  width: 100%;
-  max-width: 720px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
+      .vision {
+        gap: 50px;
+        margin-top: 60px;
+      }
+    }
 
-.about-grid .pill-title {
-  margin: 0 auto 18px;
-}
+    /* ===== KENAPA MEMILIH SBU (ABOUT-GRID): TENGAH & VERTIKAL ===== */
+    .about-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 70px;
+    }
 
-.about-grid .why-list {
-  width: 100%;
-}
+    .about-grid>div {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
 
-/* Isi kartu tetap rata kiri agar mudah dibaca */
-.about-grid .why-card {
-  width: 100%;
-  text-align: left;
-}
+    .about-grid .pill-title {
+      margin: 0 auto 18px;
+    }
 
-.about-grid .stats {
-  width: 100%;
-  margin-top: 0;
-}
+    .about-grid .why-list {
+      width: 100%;
+    }
 
-.about-grid .quote {
-  max-width: 640px;
-  margin: 34px auto 0;
-}
+    /* Isi kartu tetap rata kiri agar mudah dibaca */
+    .about-grid .why-card {
+      width: 100%;
+      text-align: left;
+    }
 
-/* ===== SECTION TENTANG KAMI (CONTAINER): TENGAH ===== */
-.factory-banner-content {
-  margin: 0 auto;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  max-width: 750px;
-}
+    .about-grid .stats {
+      width: 100%;
+      margin-top: 0;
+    }
 
-.factory-banner + .section-copy {
-  margin: 32px auto 0;
-  text-align: left;
-  max-width: 720px;
-}
+    .about-grid .quote {
+      max-width: 640px;
+      margin: 34px auto 0;
+    }
 
-/* Jarak antar bagian di layar kecil */
-@media (max-width: 565px) {
-  .about-grid {
-    gap: 50px;
-  }
+    /* ===== SECTION TENTANG KAMI (CONTAINER): TENGAH ===== */
+    .factory-banner-content {
+      margin: 0 auto;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 750px;
+    }
 
-  .factory-banner + .section-copy {
-    margin-top: 24px;
-  }
-}
-/* ===== HERO PROOF: HORIZONTAL DI MOBILE ===== */
-@media (max-width: 565px) {
-  .hero-proof {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 20px;
-  }
+    .factory-banner+.section-copy {
+      margin: 32px auto 0;
+      text-align: left;
+      max-width: 720px;
+    }
 
-  .proof-card {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: center;
-    gap: 8px;
-    min-height: 0;
-    padding: 12px 8px;
-    border-radius: 14px;
-  }
+    /* Jarak antar bagian di layar kecil */
+    @media (max-width: 565px) {
+      .about-grid {
+        gap: 50px;
+      }
 
-  .proof-card>div:last-child {
-    min-width: 0;
-  }
+      .factory-banner+.section-copy {
+        margin-top: 24px;
+      }
+    }
 
-  .proof-icon {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px;
-    font-size: 16px;
-  }
+    /* ===== HERO PROOF: HORIZONTAL DI MOBILE ===== */
+    @media (max-width: 565px) {
+      .hero-proof {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 20px;
+      }
 
-  .proof-card strong {
-    font-size: 10px;
-    line-height: 1.25;
-  }
+      .proof-card {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        gap: 8px;
+        min-height: 0;
+        padding: 12px 8px;
+        border-radius: 14px;
+      }
 
-  .proof-card small {
-    font-size: 8.5px;
-    line-height: 1.3;
-    margin-top: 3px;
-  }
+      .proof-card>div:last-child {
+        min-width: 0;
+      }
 
-  /* — Logo sizing mobile 565px — */
-  .proof-icon img {
-    width: 20px;
-    height: 20px;
-  }
+      .proof-icon {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+        font-size: 16px;
+      }
 
-  .why-icon img {
-    width: 26px;
-    height: 26px;
-  }
+      .proof-card strong {
+        font-size: 10px;
+        line-height: 1.25;
+      }
 
-  .stat-icon img {
-    width: 19px;
-    height: 19px;
-  }
+      .proof-card small {
+        font-size: 8.5px;
+        line-height: 1.3;
+        margin-top: 3px;
+      }
 
-  .service-icon img {
-    width: 22px;
-    height: 22px;
-  }
+      /* — Logo sizing mobile 565px — */
+      .proof-icon img {
+        width: 20px;
+        height: 20px;
+      }
 
-  .option-icon img {
-    width: 24px;
-    height: 24px;
-  }
+      .why-icon img {
+        width: 26px;
+        height: 26px;
+      }
 
-  .contact-row .c-icon img {
-    width: 18px;
-    height: 18px;
-  }
+      .stat-icon img {
+        width: 19px;
+        height: 19px;
+      }
 
-  .mission-icon img {
-    width: 36px;
-    height: 36px;
-  }
+      .service-icon img {
+        width: 22px;
+        height: 22px;
+      }
 
-  .packshot-feature>img {
-    width: 22px;
-    height: 22px;
-  }
-}
+      .option-icon img {
+        width: 24px;
+        height: 24px;
+      }
 
-@media (max-width: 380px) {
-  .proof-icon {
-    width: 32px;
-    height: 32px;
-    flex-basis: 32px;
-    font-size: 14px;
-  }
+      .contact-row .c-icon img {
+        width: 18px;
+        height: 18px;
+      }
 
-  .proof-card strong {
-    font-size: 9px;
-  }
+      .mission-icon img {
+        width: 36px;
+        height: 36px;
+      }
 
-  .proof-card small {
-    font-size: 8px;
-  }
+      .packshot-feature>img {
+        width: 22px;
+        height: 22px;
+      }
+    }
 
-  /* — Logo sizing mobile 380px — */
-  .proof-icon img {
-    width: 17px;
-    height: 17px;
-  }
+    @media (max-width: 480px) {
+      .proof-icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+        font-size: 14px;
+      }
 
-  .why-icon img {
-    width: 22px;
-    height: 22px;
-  }
+      .proof-card strong {
+        font-size: 9px;
+      }
 
-  .stat-icon img {
-    width: 17px;
-    height: 17px;
-  }
+      .proof-card small {
+        font-size: 8px;
+      }
 
-  .service-icon img {
-    width: 20px;
-    height: 20px;
-  }
+      /* — Logo sizing mobile 380px — */
+      .proof-icon img {
+        width: 17px;
+        height: 17px;
+      }
 
-  .option-icon img {
-    width: 20px;
-    height: 20px;
-  }
+      .why-icon img {
+        width: 22px;
+        height: 22px;
+      }
 
-  .contact-row .c-icon img {
-    width: 16px;
-    height: 16px;
-  }
+      .stat-icon img {
+        width: 17px;
+        height: 17px;
+      }
 
-  .mission-icon img {
-    width: 32px;
-    height: 32px;
-  }
-}
-/* ===== PRICE BANNER: RESPONSIVE ===== */
-.investment {
-  padding: 22px 0 20px;
-  text-align: center;
-}
+      .service-icon img {
+        width: 20px;
+        height: 20px;
+      }
 
-.investment h2 {
-  font-size: clamp(28px, 7vw, 48px);
-  margin: 0 0 14px;
-}
+      .option-icon img {
+        width: 20px;
+        height: 20px;
+      }
 
-.price-banner {
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
+      .contact-row .c-icon img {
+        width: 16px;
+        height: 16px;
+      }
 
-/* Harga lama: coret merah di tengah */
-.price-banner .old-price {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 10px;
-  font-size: clamp(22px, 6vw, 48px);
-  font-weight: 900;
-  line-height: 1;
-  white-space: nowrap;
-  color: #fff;
-  position: relative;
-}
+      .mission-icon img {
+        width: 32px;
+        height: 32px;
+      }
+    }
 
-.price-banner .old-price:after {
-  content: "";
-  position: absolute;
-  height: 4px;
-  background: var(--red);
-  left: 8%;
-  right: 8%;
-  top: 50%;
-  transform: translateY(-50%);
-}
+    /* ===== PRICE BANNER: RESPONSIVE ===== */
+    .investment {
+      padding: 22px 0 20px;
+      text-align: center;
+    }
 
-/* Harga baru: kotak merah dengan outline navy */
-.price-banner .new-price {
-  flex: 1.15 1 0;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 10px;
-  background: var(--red);
-  font-size: clamp(26px, 7vw, 56px);
-  font-weight: 900;
-  line-height: 1;
-  white-space: nowrap;
-  border-radius: 0;
-  text-shadow: 2px 2px 0 var(--navy), -2px -2px 0 var(--navy), 2px -2px 0 var(--navy), -2px 2px 0 var(--navy);
-}
+    .investment h2 {
+      font-size: clamp(28px, 7vw, 48px);
+      margin: 0 0 14px;
+    }
 
-.investment h3 {
-  margin: 14px 0 0;
-  font-size: clamp(20px, 5.5vw, 42px);
-  line-height: 1.15;
-}
+    .price-banner {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
 
-.investment p {
-  margin: 8px 0 0;
-  font-size: clamp(14px, 3.8vw, 17px);
-}
+    /* Harga lama: coret merah di tengah */
+    .price-banner .old-price {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 10px;
+      font-size: clamp(22px, 6vw, 48px);
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+      color: #fff;
+      position: relative;
+    }
 
-/* Layar kecil: outline lebih tipis agar tidak tebal */
-@media (max-width: 565px) {
-  .price-banner {
-    border-radius: 14px;
-  }
+    .price-banner .old-price:after {
+      content: "";
+      position: absolute;
+      height: 4px;
+      background: var(--red);
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
 
-  .price-banner .old-price,
-  .price-banner .new-price {
-    padding: 16px 8px;
-  }
+    /* Harga baru: kotak merah dengan outline navy */
+    .price-banner .new-price {
+      flex: 1.15 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 10px;
+      background: var(--red);
+      font-size: clamp(26px, 7vw, 56px);
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+      border-radius: 0;
+      text-shadow: 2px 2px 0 var(--navy), -2px -2px 0 var(--navy), 2px -2px 0 var(--navy), -2px 2px 0 var(--navy);
+    }
 
-  .price-banner .new-price {
-    text-shadow: 1.5px 1.5px 0 var(--navy), -1.5px -1.5px 0 var(--navy), 1.5px -1.5px 0 var(--navy), -1.5px 1.5px 0 var(--navy);
-  }
-}
+    .investment h3 {
+      margin: 14px 0 0;
+      font-size: clamp(20px, 5.5vw, 42px);
+      line-height: 1.15;
+    }
 
-@media (max-width: 380px) {
-  .price-banner .new-price {
-    text-shadow: 1px 1px 0 var(--navy), -1px -1px 0 var(--navy), 1px -1px 0 var(--navy), -1px 1px 0 var(--navy);
-  }
-}
-  </style>
+    .investment p {
+      margin: 8px 0 0;
+      font-size: clamp(14px, 3.8vw, 17px);
+    }
+
+    /* Layar kecil: outline lebih tipis agar tidak tebal */
+    @media (max-width: 565px) {
+      .price-banner {
+        border-radius: 14px;
+      }
+
+      .price-banner .old-price,
+      .price-banner .new-price {
+        padding: 16px 8px;
+      }
+
+      .price-banner .new-price {
+        text-shadow: 1.5px 1.5px 0 var(--navy), -1.5px -1.5px 0 var(--navy), 1.5px -1.5px 0 var(--navy), -1.5px 1.5px 0 var(--navy);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .price-banner .new-price {
+        text-shadow: 1px 1px 0 var(--navy), -1px -1px 0 var(--navy), 1px -1px 0 var(--navy), -1px 1px 0 var(--navy);
+      }
+    }
+  </style> -->
 </head>
 
 <body>
@@ -2941,11 +2962,13 @@
             </div>
             <div class="proof-card">
               <div class="proof-icon"><img src="logos/user.webp" alt=""></div>
-              <div><strong>melayani partai besar maupun pemula</strong><small>Dibimbing dari ide sampai produk jadi</small></div>
+              <div><strong>melayani partai besar maupun pemula</strong><small>Dibimbing dari ide sampai produk
+                  jadi</small></div>
             </div>
             <div class="proof-card">
               <div class="proof-icon"><img src="logos/Logo_0000_Polygon 1.webp" alt=""></div>
-              <div><strong>Produk Tahan Lama &amp; Aman</strong><small>Kualitas terjaga, aman, dan higienis</small></div>
+              <div><strong>Produk Tahan Lama &amp; Aman</strong><small>Kualitas terjaga, aman, dan higienis</small>
+              </div>
             </div>
           </div>
         </div>
@@ -2972,7 +2995,8 @@
           <h2>Kualitas Terbaik<br>Untuk Usaha Anda</h2>
         </div>
       </div>
-      <p class="section-copy" style="margin-top:32px">SBU (Sahabat Bangun Usaha) adalah partner maklon makanan terpercaya yang membantu Anda membangun brand
+      <p class="section-copy" style="margin-top:32px">SBU (Sahabat Bangun Usaha) adalah partner maklon makanan
+        terpercaya yang membantu Anda membangun brand
         tanpa harus memiliki pabrik sendiri. Kami telah membantu berbagai pelaku usaha, mulai dari UMKM hingga
         brand berkembang, dalam menciptakan produk makanan berkualitas yang siap bersaing di pasar.</p>
     </section>
@@ -3119,8 +3143,8 @@
         <div class="service-head reveal">
           <div>
             <h2 class="heading">LAYANAN <span class="red">KAMI</span></h2>
-          <p class="section-copy" style="margin:0">Kami menyediakan layanan lengkap untuk membantu mewujudkan brand
-            makanan Anda menjadi produk berkualitas dan siap bersaing di pasar.</p>
+            <p class="section-copy" style="margin:0">Kami menyediakan layanan lengkap untuk membantu mewujudkan brand
+              makanan Anda menjadi produk berkualitas dan siap bersaing di pasar.</p>
 
           </div>
         </div>
@@ -3173,8 +3197,10 @@
             <p class="section-copy">Kami berkomitmen untuk selalu memenuhi peraturan dan menjalankan usaha secara legal
               dan profesional serta memenuhi standar keamanan pangan dan peraturan perundang-undangan yang berlaku.</p>
             <div class="certificates">
-              <div class="certificate"><img src="images/Sertif-Usaha.webp" alt="Dokumen legalitas usaha" loading="lazy"></div>
-              <div class="certificate"><img src="images/Sertif-Usaha.webp" alt="Dokumen sertifikasi halal" loading="lazy">
+              <div class="certificate"><img src="images/Sertif-Usaha.webp" alt="Dokumen legalitas usaha" loading="lazy">
+              </div>
+              <div class="certificate"><img src="images/Sertif-Usaha.webp" alt="Dokumen sertifikasi halal"
+                  loading="lazy">
               </div>
             </div>
           </div>
@@ -3327,8 +3353,8 @@
                 <p>Gramasi : 700Gr<br>Ketahanan : 6 bulan di suhu ruang<br><em>Ikan, Cabai, Penyedap Rasa,
                     Minyak</em></p>
               </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0010_BASO ACI PEDAS.webp"
-                  alt="Basreng stik" loading="lazy"></div>
+              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0014_BASTIK BARU.webp" alt="Basreng stik"
+                  loading="lazy"></div>
             </article>
             <article class="food-card reveal">
               <div class="food-info"><span class="food-no">3</span>
@@ -3354,404 +3380,465 @@
                 <p>Gramasi : 60Gr<br>Ketahanan : 6 bulan di suhu ruang<br><em>Pisang, Mentega, Gula, Cokelat Bubuk,
                     Minyak</em></p>
               </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0011_PISCOK.webp"
-                  alt="Keripik pisang cokelat" loading="lazy"></div>
-            </article>
-          </div>
-        </div>
-
-    <section class="section product-section" id="produk">
-      <div class="container">
-        <h2 class="heading reveal">PAKET PRODUK<br><span class="red">MAKLON</span></h2>
-        <div class="product-meta reveal">
-          <span>Include isian + bumbu</span>
-          <span>Minimal Order : 100Pcs/Varian <i style="font-weight:500">(MOQ dapat berbeda untuk produk
-              tertentu)</i></span>
-        </div>
-
-        <!-- Ready to Cook -->
-        <div class="product-group" id="ready-cook">
-          <h3>Ready to Cook</h3>
-          <div class="food-list">
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">1</span>
-                <h4>Baso Aci Kuah Pedas</h4>
-                <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Baso Aci, Mie, Minyak Sambal,
-                    Cuankie Lidah, Cuankie Tahu</em></p>
-              </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0010_BASO ACI PEDAS.webp"
-                  alt="Baso aci kuah pedas" loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">2</span>
-                <h4>Topokki</h4>
-                <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Tteok, Saus Gochujang, Biji Wijen,
-                    Bubuk Aida Pedas</em></p>
-              </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0009_TOPOKKI-BARU.webp" alt="Topokki"
-                  loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">3</span>
-                <h4>Rabokki</h4>
-                <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Tteok, Mie, Biji Wijen, &amp; Bubuk
-                    Aida Pedas</em></p>
-              </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0008_RABOKKI-BARU.webp" alt="Rabokki"
-                  loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">4</span>
-                <h4>Cuankie Bandung</h4>
-                <p>Ketahanan : 7 bulan di suhu ruang<br><em>Cuankie Lidah, Siomay, Cuankie Tahu, Tahu Dadu, Powder Asin,
-                    Bubuk Cabai</em></p>
-              </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0007_CUANKIE BANDUNG.webp"
-                  alt="Cuankie Bandung" loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">5</span>
-                <h4>Cuankie Burahay</h4>
-                <p>Ketahanan : 7 bulan di suhu ruang<br><em>Cuankie Lidah, Siomay Segitiga, Powder Asin, Bubuk
-                    Cabai</em></p>
-              </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0006_BURAHAYY.webp" alt="Cuankie Burahay"
-                  loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">6</span>
-                <h4>Seblak</h4>
-                <p>Ketahanan : 3 bulan di suhu ruang<br><em>Kerupuk Seblak, Makaroni, Siomay Kering, Batagor Mini, Mie
-                    &amp; Batagor Lidah</em></p>
-              </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0005_SEBLAK.webp" alt="Seblak"
+              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0011_PISCOK.webp" alt="Keripik pisang cokelat"
                   loading="lazy"></div>
             </article>
           </div>
         </div>
 
-    <section class="section product-section" id="produk">
-      <div class="container">
-        <h2 class="heading reveal">PAKET PRODUK<br><span class="red">MAKLON</span></h2>
-        <div class="product-meta reveal">
-          <span>Include isian + bumbu</span>
-          <span>Minimal Order : 100Pcs/Varian <i style="font-weight:500">(MOQ dapat berbeda untuk produk
-              tertentu)</i></span>
-        </div>
-        
-        <!-- Ready to Cook -->
-        <div class="product-group" id="ready-cook">
-          <h3>Ready to Cook</h3>
-          <div class="food-list">
-            <article class="food-card reveal">
+        <section class="section product-section" id="produk">
+          <div class="container">
+            <h2 class="heading reveal">PAKET PRODUK<br><span class="red">MAKLON</span></h2>
+            <div class="product-meta reveal">
+              <span>Include isian + bumbu</span>
+              <span>Minimal Order : 100Pcs/Varian <i style="font-weight:500">(MOQ dapat berbeda untuk produk
+                  tertentu)</i></span>
+            </div>
 
-              <div class="food-info"><span class="food-no">7</span>
-                <h4>Cireng Rujak</h4>
-                <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Tepung Tapioka, Daun Bawang, Bawang
-                    Putih, Penyedap Rasa, Saus Rujak</em></p>
+            <!-- Ready to Cook -->
+            <div class="product-group" id="ready-cook">
+              <h3>Ready to Cook</h3>
+              <div class="food-list">
+                <article class="food-card reveal">
+                  <div class="food-info"><span class="food-no">1</span>
+                    <h4>Baso Aci Kuah Pedas</h4>
+                    <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Baso Aci, Mie, Minyak Sambal,
+                        Cuankie Lidah, Cuankie Tahu</em></p>
+                  </div>
+                  <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0010_BASO ACI PEDAS.webp"
+                      alt="Baso aci kuah pedas" loading="lazy"></div>
+                </article>
+                <article class="food-card reveal">
+                  <div class="food-info"><span class="food-no">2</span>
+                    <h4>Topokki</h4>
+                    <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Tteok, Saus Gochujang, Biji
+                        Wijen,
+                        Bubuk Aida Pedas</em></p>
+                  </div>
+                  <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0009_TOPOKKI-BARU.webp" alt="Topokki"
+                      loading="lazy"></div>
+                </article>
+                <article class="food-card reveal">
+                  <div class="food-info"><span class="food-no">3</span>
+                    <h4>Rabokki</h4>
+                    <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Tteok, Mie, Biji Wijen, &amp;
+                        Bubuk
+                        Aida Pedas</em></p>
+                  </div>
+                  <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0008_RABOKKI-BARU.webp" alt="Rabokki"
+                      loading="lazy"></div>
+                </article>
+                <article class="food-card reveal">
+                  <div class="food-info"><span class="food-no">4</span>
+                    <h4>Cuankie Bandung</h4>
+                    <p>Ketahanan : 7 bulan di suhu ruang<br><em>Cuankie Lidah, Siomay, Cuankie Tahu, Tahu Dadu, Powder
+                        Asin,
+                        Bubuk Cabai</em></p>
+                  </div>
+                  <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0007_CUANKIE BANDUNG.webp"
+                      alt="Cuankie Bandung" loading="lazy"></div>
+                </article>
+                <article class="food-card reveal">
+                  <div class="food-info"><span class="food-no">5</span>
+                    <h4>Cuankie Burahay</h4>
+                    <p>Ketahanan : 7 bulan di suhu ruang<br><em>Cuankie Lidah, Siomay Segitiga, Powder Asin, Bubuk
+                        Cabai</em></p>
+                  </div>
+                  <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0006_BURAHAYY.webp" alt="Cuankie Burahay"
+                      loading="lazy"></div>
+                </article>
+                <article class="food-card reveal">
+                  <div class="food-info"><span class="food-no">6</span>
+                    <h4>Seblak</h4>
+                    <p>Ketahanan : 3 bulan di suhu ruang<br><em>Kerupuk Seblak, Makaroni, Siomay Kering, Batagor Mini,
+                        Mie
+                        &amp; Batagor Lidah</em></p>
+                  </div>
+                  <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0005_SEBLAK.webp" alt="Seblak"
+                      loading="lazy"></div>
+                </article>
               </div>
-              <div class="food-photo"><img
-                  src="PAKET-PRODUK/PAKET PRODUK_0004_ChatGPT Image May 16_ 2026_ 09_32_07 AM-Photoroom.webp"
-                  alt="Cireng rujak" loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">8</span>
-                <h4>Cireng Chili Oil</h4>
-                <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Tepung Tapioka, Chili Oil, Bawang
-                    Putih, Penyedap Rasa, Cabai</em></p>
+            </div>
+
+            <section class="section product-section" id="produk">
+              <div class="container">
+                <h2 class="heading reveal">PAKET PRODUK<br><span class="red">MAKLON</span></h2>
+                <div class="product-meta reveal">
+                  <span>Include isian + bumbu</span>
+                  <span>Minimal Order : 100Pcs/Varian <i style="font-weight:500">(MOQ dapat berbeda untuk produk
+                      tertentu)</i></span>
+                </div>
+
+                <!-- Ready to Cook -->
+                <div class="product-group" id="ready-cook">
+                  <h3>Ready to Cook</h3>
+                  <div class="food-list">
+                    <article class="food-card reveal">
+
+                      <div class="food-info"><span class="food-no">7</span>
+                        <h4>Cireng Rujak</h4>
+                        <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Tepung Tapioka, Daun Bawang,
+                            Bawang
+                            Putih, Penyedap Rasa, Saus Rujak</em></p>
+                      </div>
+                      <div class="food-photo"><img
+                          src="PAKET-PRODUK/PAKET PRODUK_0004_ChatGPT Image May 16_ 2026_ 09_32_07 AM-Photoroom.webp"
+                          alt="Cireng rujak" loading="lazy"></div>
+                    </article>
+                    <article class="food-card reveal">
+                      <div class="food-info"><span class="food-no">8</span>
+                        <h4>Cireng Chili Oil</h4>
+                        <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Tepung Tapioka, Chili Oil,
+                            Bawang
+                            Putih, Penyedap Rasa, Cabai</em></p>
+                      </div>
+                      <div class="food-photo"><img
+                          src="PAKET-PRODUK/PAKET PRODUK_0001_ChatGPT Image May 16_ 2026_ 09_43_47 AM-Photoroom.webp"
+                          alt="Cireng chili oil" loading="lazy"></div>
+                    </article>
+                    <article class="food-card reveal">
+                      <div class="food-info"><span class="food-no">9</span>
+                        <h4>Baso Aci Ijo</h4>
+                        <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Baso Aci, Mie, Minyak Sambal
+                            Ijo,
+                            Cuankie Lidah, Cuankie Tahu</em></p>
+                      </div>
+                      <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0000_Layer 537.webp"
+                          alt="Baso aci ijo" loading="lazy"></div>
+                    </article>
+                    <article class="food-card reveal">
+                      <div class="food-info"><span class="food-no">10</span>
+                        <h4>Baso Aci Keju</h4>
+                        <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Baso Aci, Mie, Cuankie Lidah,
+                            Cuankie
+                            Tahu, Siomay, Bumbu Keju</em></p>
+                      </div>
+                      <div class="food-photo"><img
+                          src="PAKET-PRODUK/PAKET PRODUK_0003_ChatGPT Image Jun 17_ 2026_ 08_53_12 AM_1_.webp"
+                          alt="Baso aci keju" loading="lazy"></div>
+                    </article>
+                    <article class="food-card reveal">
+                      <div class="food-info"><span class="food-no">11</span>
+                        <h4>Baso Aci Rendang</h4>
+                        <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Baso Aci, Mie, Minyak
+                            Rendang, Cuankie
+                            Lidah, Cuankie Tahu</em></p>
+                      </div>
+                      <div class="food-photo"><img
+                          src="PAKET-PRODUK/PAKET PRODUK_0002_ChatGPT Image Jun 17_ 2026_ 04_24_25 PM-Photoroom.webp"
+                          alt="Baso aci rendang" loading="lazy"></div>
+                    </article>
+                  </div>
+                </div>
               </div>
-              <div class="food-photo"><img
-                  src="PAKET-PRODUK/PAKET PRODUK_0001_ChatGPT Image May 16_ 2026_ 09_43_47 AM-Photoroom.webp"
-                  alt="Cireng chili oil" loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">9</span>
-                <h4>Baso Aci Ijo</h4>
-                <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Baso Aci, Mie, Minyak Sambal Ijo,
-                    Cuankie Lidah, Cuankie Tahu</em></p>
-              </div>
-              <div class="food-photo"><img src="PAKET-PRODUK/PAKET PRODUK_0000_Layer 537.webp" alt="Baso aci ijo"
-                  loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">10</span>
-                <h4>Baso Aci Keju</h4>
-                <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Baso Aci, Mie, Cuankie Lidah, Cuankie
-                    Tahu, Siomay, Bumbu Keju</em></p>
-              </div>
-              <div class="food-photo"><img
-                  src="PAKET-PRODUK/PAKET PRODUK_0003_ChatGPT Image Jun 17_ 2026_ 08_53_12 AM_1_.webp"
-                  alt="Baso aci keju" loading="lazy"></div>
-            </article>
-            <article class="food-card reveal">
-              <div class="food-info"><span class="food-no">11</span>
-                <h4>Baso Aci Rendang</h4>
-                <p>Ketahanan : 1 bulan suhu ruang &amp; 3 bulan suhu kulkas<br><em>Baso Aci, Mie, Minyak Rendang, Cuankie
-                    Lidah, Cuankie Tahu</em></p>
-              </div>
-              <div class="food-photo"><img
-                  src="PAKET-PRODUK/PAKET PRODUK_0002_ChatGPT Image Jun 17_ 2026_ 04_24_25 PM-Photoroom.webp"
-                  alt="Baso aci rendang" loading="lazy"></div>
-            </article>
-          </div>
-        </div>
-      </div>
 
-    <!-- PRODUK BAHAN BAKU -->
-    <section class="section" id="bahan-baku" style="background:#fafafa">
-      <div class="container">
-        <h2 class="heading reveal">PRODUK<br><span class="red">BAHAN BAKU</span></h2>
-        <div class="reveal">
-          <h3 class="gallery-label">Keringan</h3>
-          <div class="raw-gallery">
-            <img src="PRODUK-BAHAN-BAKU/Untitled-1_0007_IMG_0326.webp" alt="Bahan baku kering 1" loading="lazy">
-            <img src="PRODUK-BAHAN-BAKU/Untitled-1_0006_IMG_0331.webp" alt="Bahan baku kering 2" loading="lazy">
-            <img src="PRODUK-BAHAN-BAKU/Untitled-1_0005_IMG_0333.webp" alt="Bahan baku kering 3" loading="lazy">
-            <img src="PRODUK-BAHAN-BAKU/Untitled-1_0004_IMG_0321.webp" alt="Bahan baku kering 4" loading="lazy">
-          </div>
-        </div>
-        <div class="reveal">
-          <h3 class="gallery-label">Basahan</h3>
-          <div class="raw-gallery">
-            <img src="PRODUK-BAHAN-BAKU/Untitled-1_0003_IMG_0851.JPG.webp" alt="Bahan baku basah 1" loading="lazy">
-            <img src="PRODUK-BAHAN-BAKU/Untitled-1_0002_IMG_0237.webp" alt="Bahan baku basah 2" loading="lazy">
-            <img src="PRODUK-BAHAN-BAKU/Untitled-1_0001_IMG_0838.webp" alt="Bahan baku basah 3" loading="lazy">
-            <img src="PRODUK-BAHAN-BAKU/Untitled-1_0000_IMG_0233.webp" alt="Bahan baku basah 4" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
+              <!-- PRODUK BAHAN BAKU -->
+              <section class="section" id="bahan-baku" style="background:#fafafa">
+                <div class="container">
+                  <h2 class="heading reveal">PRODUK<br><span class="red">BAHAN BAKU</span></h2>
+                  <div class="reveal">
+                    <h3 class="gallery-label">Keringan</h3>
+                    <div class="raw-gallery">
+                      <img src="PRODUK-BAHAN-BAKU/Untitled-1_0007_IMG_0326.webp" alt="Bahan baku kering 1"
+                        loading="lazy">
+                      <img src="PRODUK-BAHAN-BAKU/Untitled-1_0006_IMG_0331.webp" alt="Bahan baku kering 2"
+                        loading="lazy">
+                      <img src="PRODUK-BAHAN-BAKU/Untitled-1_0005_IMG_0333.webp" alt="Bahan baku kering 3"
+                        loading="lazy">
+                      <img src="PRODUK-BAHAN-BAKU/Untitled-1_0004_IMG_0321.webp" alt="Bahan baku kering 4"
+                        loading="lazy">
+                    </div>
+                  </div>
+                  <div class="reveal">
+                    <h3 class="gallery-label">Basahan</h3>
+                    <div class="raw-gallery">
+                      <img src="PRODUK-BAHAN-BAKU/Untitled-1_0003_IMG_0851.JPG.webp" alt="Bahan baku basah 1"
+                        loading="lazy">
+                      <img src="PRODUK-BAHAN-BAKU/Untitled-1_0002_IMG_0237.webp" alt="Bahan baku basah 2"
+                        loading="lazy">
+                      <img src="PRODUK-BAHAN-BAKU/Untitled-1_0001_IMG_0838.webp" alt="Bahan baku basah 3"
+                        loading="lazy">
+                      <img src="PRODUK-BAHAN-BAKU/Untitled-1_0000_IMG_0233.webp" alt="Bahan baku basah 4"
+                        loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </section>
 
-    <!-- DOKUMENTASI -->
-    <section class="section" id="dokumentasi">
-      <div class="container">
-        <div class="reveal">
-          <div class="pill-title">◎ DOKUMENTASI</div>
-          <h2 class="heading">FOTO <span class="red">PRODUK</span></h2>
-          <p class="section-copy">Visual produk berkualitas tinggi untuk mendukung branding dan penjualan Anda.</p>
-        </div>
+              <!-- DOKUMENTASI -->
+              <section class="section" id="dokumentasi">
+                <div class="container">
+                  <div class="reveal">
+                    <div class="pill-title">◎ DOKUMENTASI</div>
+                    <h2 class="heading">FOTO <span class="red">PRODUK</span></h2>
+                    <p class="section-copy">Visual produk berkualitas tinggi untuk mendukung branding dan penjualan
+                      Anda.</p>
+                  </div>
 
-        <div class="photo-grid reveal">
-          <img src="FOTO-PRODUK/Untitled-1_0008_DSC06900-Enhanced-NR.webp" alt="Produk makanan SBU 1" loading="lazy">
-          <img src="FOTO-PRODUK/Untitled-1_0007_DSC06198-Enhanced-NR.webp" alt="Produk makanan SBU 2" loading="lazy">
-          <img src="FOTO-PRODUK/Untitled-1_0006_DSC06233-Enhanced-NR.webp" alt="Produk makanan SBU 3" loading="lazy">
-          <img src="FOTO-PRODUK/Untitled-1_0005_DSC06293-Enhanced-NR.webp" alt="Produk makanan SBU 4" loading="lazy">
-          <img src="FOTO-PRODUK/Untitled-1_0004_DSC06913-Enhanced-NR.webp" alt="Produk makanan SBU 5" loading="lazy">
-          <img src="FOTO-PRODUK/Untitled-1_0003_DSC03584.webp" alt="Produk makanan SBU 6" loading="lazy">
-          <img src="FOTO-PRODUK/Untitled-1_0002_DSC00758.webp" alt="Produk makanan SBU 7" loading="lazy">
-          <img src="FOTO-PRODUK/Untitled-1_0001_DSC06257.webp" alt="Produk makanan SBU 8" loading="lazy">
-          <img src="FOTO-PRODUK/Untitled-1_0000_DSC03547.webp" alt="Produk makanan SBU 9" loading="lazy">
-        </div>
+                  <div class="photo-grid reveal">
+                    <img src="FOTO-PRODUK/Untitled-1_0008_DSC06900-Enhanced-NR.webp" alt="Produk makanan SBU 1"
+                      loading="lazy">
+                    <img src="FOTO-PRODUK/Untitled-1_0007_DSC06198-Enhanced-NR.webp" alt="Produk makanan SBU 2"
+                      loading="lazy">
+                    <img src="FOTO-PRODUK/Untitled-1_0006_DSC06233-Enhanced-NR.webp" alt="Produk makanan SBU 3"
+                      loading="lazy">
+                    <img src="FOTO-PRODUK/Untitled-1_0005_DSC06293-Enhanced-NR.webp" alt="Produk makanan SBU 4"
+                      loading="lazy">
+                    <img src="FOTO-PRODUK/Untitled-1_0004_DSC06913-Enhanced-NR.webp" alt="Produk makanan SBU 5"
+                      loading="lazy">
+                    <img src="FOTO-PRODUK/Untitled-1_0003_DSC03584.webp" alt="Produk makanan SBU 6" loading="lazy">
+                    <img src="FOTO-PRODUK/Untitled-1_0002_DSC00758.webp" alt="Produk makanan SBU 7" loading="lazy">
+                    <img src="FOTO-PRODUK/Untitled-1_0001_DSC06257.webp" alt="Produk makanan SBU 8" loading="lazy">
+                    <img src="FOTO-PRODUK/Untitled-1_0000_DSC03547.webp" alt="Produk makanan SBU 9" loading="lazy">
+                  </div>
 
-        <div class="reveal">
-          <h2 class="heading" style="margin-top:85px">FOTO <span class="red">PRODUKSI</span></h2>
-        </div>
-        <div class="photo-grid reveal">
-          <img src="FOTO-PRODUKSI/Untitled-1_0008_DSC07805-Enhanced-NR.webp" alt="Dokumentasi produksi 1" loading="lazy">
-          <img src="FOTO-PRODUKSI/Untitled-1_0000_DSC07844-Enhanced-NR.webp" alt="Dokumentasi produksi 2" loading="lazy">
-          <img src="FOTO-PRODUKSI/Untitled-1_0007_DSC08128-Enhanced-NR.webp" alt="Dokumentasi produksi 3" loading="lazy">
-          <img src="FOTO-PRODUKSI/Untitled-1_0006_IMG_6064 copy.webp" alt="Dokumentasi produksi 4" loading="lazy">
-          <img src="FOTO-PRODUKSI/Untitled-1_0005_IMG_6060 copy.webp" alt="Dokumentasi produksi 5" loading="lazy">
-          <img src="FOTO-PRODUKSI/Untitled-1_0004_IMG_0647 copy.webp" alt="Dokumentasi produksi 6" loading="lazy">
-          <img src="FOTO-PRODUKSI/Untitled-1_0003_IMG_6063 copy.webp" alt="Dokumentasi produksi 7" loading="lazy">
-          <img src="FOTO-PRODUKSI/Untitled-1_0002_IMG_6065 copy.webp" alt="Dokumentasi produksi 8" loading="lazy">
-          <img src="FOTO-PRODUKSI/Untitled-1_0001_DSC07168 copy.webp" alt="Dokumentasi produksi 9" loading="lazy">
-        </div>
+                  <div class="reveal">
+                    <h2 class="heading" style="margin-top:85px">FOTO <span class="red">PRODUKSI</span></h2>
+                  </div>
+                  <div class="photo-grid reveal">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0008_DSC07805-Enhanced-NR.webp" alt="Dokumentasi produksi 1"
+                      loading="lazy">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0000_DSC07844-Enhanced-NR.webp" alt="Dokumentasi produksi 2"
+                      loading="lazy">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0007_DSC08128-Enhanced-NR.webp" alt="Dokumentasi produksi 3"
+                      loading="lazy">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0006_IMG_6064 copy.webp" alt="Dokumentasi produksi 4"
+                      loading="lazy">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0005_IMG_6060 copy.webp" alt="Dokumentasi produksi 5"
+                      loading="lazy">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0004_IMG_0647 copy.webp" alt="Dokumentasi produksi 6"
+                      loading="lazy">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0003_IMG_6063 copy.webp" alt="Dokumentasi produksi 7"
+                      loading="lazy">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0002_IMG_6065 copy.webp" alt="Dokumentasi produksi 8"
+                      loading="lazy">
+                    <img src="FOTO-PRODUKSI/Untitled-1_0001_DSC07168 copy.webp" alt="Dokumentasi produksi 9"
+                      loading="lazy">
+                  </div>
 
-        <!--
+                  <!--
           CATATAN: gambar "FOTO EXPORT" di bawah memakai placeholder path.
           Ganti setiap src dengan file asli Anda, atau tempel kembali
           tag <img> base64 lama Anda pada posisi yang sesuai.
         -->
-        <div class="reveal">
-          <h2 class="heading" style="margin-top:85px">FOTO <span class="red">EXPORT</span></h2>
-        </div>
-        <div class="photo-grid reveal">
-          <img src="FOTO-EXPORT/Untitled-1_0008_IMG_0364_HD_2x.webp" alt="Dokumentasi export 1" loading="lazy">
-          <img src="FOTO-EXPORT/Untitled-1_0007_IMG_0370_HD_2x.webp" alt="Dokumentasi export 2" loading="lazy">
-          <img src="FOTO-EXPORT/Untitled-1_0006_IMG_0371_HD_2x.webp" alt="Dokumentasi export 3" loading="lazy">
-          <img src="FOTO-EXPORT/Untitled-1_0005_IMG_0368_HD_2x.webp" alt="Dokumentasi export 4" loading="lazy">
-          <img src="FOTO-EXPORT/Untitled-1_0004_Gambar WhatsApp 2024-11-29 pukul 09.26.13_b739ceae copy.webp" alt="Dokumentasi export 5" loading="lazy">
-          <img src="FOTO-EXPORT/Untitled-1_0003_IMG_0638 copy.webp" alt="Dokumentasi export 6" loading="lazy">
-          <img src="FOTO-EXPORT/Untitled-1_0002_IMG_6240 copy.webp" alt="Dokumentasi export 7" loading="lazy">
-          <img src="FOTO-EXPORT/Untitled-1_0001_IMG_0367.webp" alt="Dokumentasi export 8" loading="lazy">
-          <img src="FOTO-EXPORT/Untitled-1_0000_WhatsApp Image 2024-12-03 at 18.55.36 copy.webp" alt="Dokumentasi export 9" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <!-- KLIEN & TESTIMONI -->
-    <section class="section" id="klien" style="background:#fafafa">
-      <div class="container">
-        <div class="client-area">
-          <div class="reveal">
-            <h2 class="heading">OUR AWESOME<br><span class="red">CLIENT</span></h2>
-            <p class="section-copy">Brand-brand yang telah mempercayai Sahabat Bangun Usaha untuk mengubah ide menjadi
-              produk yang memiliki identitas, kualitas, dan potensi pasar.</p>
-            <div class="client-card">
-              <div class="client-viewport" id="clientViewport">
-                <div class="client-track" id="clientTrack">
-                  <div class="client-slide">
-                    <img src="images/Rasa-Nusantara.webp" alt="Logo Rasa Nusantara" loading="lazy" draggable="false">
+                  <div class="reveal">
+                    <h2 class="heading" style="margin-top:85px">FOTO <span class="red">EXPORT</span></h2>
                   </div>
-                  <div class="client-slide">
-                    <img src="images/Mahkota-Taiwan.webp" alt="Logo Mahkota Taiwan" loading="lazy" draggable="false">
-                  </div>
-                  <div class="client-slide">
-                    <img src="images/Mahkota-Taiwan_0000_ChatGPT Image Nov 27_ 2026_ 11_13_12 AM.webp" alt="Logo Cuanki Burahay" loading="lazy" draggable="false">
-                  </div>
-                  <div class="client-slide">
-                    <img src="images/Mahkota-Taiwan_0001_CIK Emam Snack Mascot Badge.webp" alt="Logo Basbul" loading="lazy" draggable="false">
+                  <div class="photo-grid reveal">
+                    <img src="FOTO-EXPORT/Untitled-1_0008_IMG_0364_HD_2x.webp" alt="Dokumentasi export 1"
+                      loading="lazy">
+                    <img src="FOTO-EXPORT/Untitled-1_0007_IMG_0370_HD_2x.webp" alt="Dokumentasi export 2"
+                      loading="lazy">
+                    <img src="FOTO-EXPORT/Untitled-1_0006_IMG_0371_HD_2x.webp" alt="Dokumentasi export 3"
+                      loading="lazy">
+                    <img src="FOTO-EXPORT/Untitled-1_0005_IMG_0368_HD_2x.webp" alt="Dokumentasi export 4"
+                      loading="lazy">
+                    <img src="FOTO-EXPORT/Untitled-1_0004_Gambar WhatsApp 2024-11-29 pukul 09.26.13_b739ceae copy.webp"
+                      alt="Dokumentasi export 5" loading="lazy">
+                    <img src="FOTO-EXPORT/Untitled-1_0003_IMG_0638 copy.webp" alt="Dokumentasi export 6" loading="lazy">
+                    <img src="FOTO-EXPORT/Untitled-1_0002_IMG_6240 copy.webp" alt="Dokumentasi export 7" loading="lazy">
+                    <img src="FOTO-EXPORT/Untitled-1_0001_IMG_0367.webp" alt="Dokumentasi export 8" loading="lazy">
+                    <img src="FOTO-EXPORT/Untitled-1_0000_WhatsApp Image 2024-12-03 at 18.55.36 copy.webp"
+                      alt="Dokumentasi export 9" loading="lazy">
                   </div>
                 </div>
-              </div>
-            </div>
-            <div class="client-controls">
-              <button type="button" class="client-nav-btn" id="clientPrev" aria-label="Klien sebelumnya">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-              <span class="client-line" aria-hidden="true"></span>
-              <button type="button" class="client-nav-btn" id="clientNext" aria-label="Klien berikutnya">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-            <p class="client-note">SWIPE · DRAG · EXPLORE</p>
-          </div>
+              </section>
 
-          <div class="reveal">
-            <h2 class="heading">KATA <span class="red">MEREKA</span></h2>
-            <div class="testimonial-slider">
-              <button type="button" class="client-nav-btn" id="testimonialPrev" aria-label="Testimoni sebelumnya">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-              <div class="testimonial">
-                <div class="testimonial-viewport" id="testimonialViewport">
-                  <div class="testimonial-track" id="testimonialTrack">
-                    <div class="testimonial-slide">
-                      <img src="images/Mahkota-Taiwan.webp" alt="Logo Mahkota Taiwan" loading="lazy" draggable="false">
-                      <div>
-                        <h3>MAHKOTA TAIWAN <span class="stars">★★★★★</span></h3>
-                        <p>Terima kasih SBU sudah hadir membantu kami untuk mengekspor jajanan Indonesia ke Taiwan. Untuk
-                          ketahanan produk dan rasa kami sangat puas sekali dengan SBU. Dan soal harga sangat ramah bagi
-                          pelaku UMKM seperti kita.</p>
+              <!-- KLIEN & TESTIMONI -->
+              <section class="section" id="klien" style="background:#fafafa">
+                <div class="container">
+                  <div class="client-area">
+                    <div class="reveal">
+                      <h2 class="heading">OUR AWESOME<br><span class="red">CLIENT</span></h2>
+                      <p class="section-copy">Brand-brand yang telah mempercayai Sahabat Bangun Usaha untuk mengubah ide
+                        menjadi
+                        produk yang memiliki identitas, kualitas, dan potensi pasar.</p>
+                      <div class="client-card">
+                        <div class="client-viewport" id="clientViewport">
+                          <div class="client-track" id="clientTrack">
+                            <div class="client-slide">
+                              <img src="images/Rasa-Nusantara.webp" alt="Logo Rasa Nusantara" loading="lazy"
+                                draggable="false">
+                            </div>
+                            <div class="client-slide">
+                              <img src="images/Mahkota-Taiwan.webp" alt="Logo Mahkota Taiwan" loading="lazy"
+                                draggable="false">
+                            </div>
+                            <div class="client-slide">
+                              <img src="images/Mahkota-Taiwan_0000_ChatGPT Image Nov 27_ 2026_ 11_13_12 AM.webp"
+                                alt="Logo Cuanki Burahay" loading="lazy" draggable="false">
+                            </div>
+                            <div class="client-slide">
+                              <img src="images/Mahkota-Taiwan_0001_CIK Emam Snack Mascot Badge.webp" alt="Logo Basbul"
+                                loading="lazy" draggable="false">
+                            </div>
+                          </div>
+                        </div>
                       </div>
+                      <div class="client-controls">
+                        <button type="button" class="client-nav-btn" id="clientPrev" aria-label="Klien sebelumnya">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6" />
+                          </svg>
+                        </button>
+                        <span class="client-line" aria-hidden="true"></span>
+                        <button type="button" class="client-nav-btn" id="clientNext" aria-label="Klien berikutnya">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6" />
+                          </svg>
+                        </button>
+                      </div>
+                      <p class="client-note">SWIPE · DRAG · EXPLORE</p>
                     </div>
-                    <div class="testimonial-slide">
-                      <img src="images/Rasa-Nusantara.webp" alt="Logo Rasa Nusantara" loading="lazy" draggable="false">
-                      <div>
-                        <h3>RASA NUSANTARA <span class="stars">★★★★★</span></h3>
-                        <p>Pelayanan maklon SBU sangat profesional dari pengembangan resep hingga kemasan siap jual.
-                          Kualitas produk konsisten dan timnya sangat responsif membantu kebutuhan brand kami.</p>
-                      </div>
-                    </div>
-                    <div class="testimonial-slide">
-                      <img src="images/Mahkota-Taiwan_0000_ChatGPT Image Nov 27_ 2026_ 11_13_12 AM.webp" alt="Logo Cuanki Burahay" loading="lazy" draggable="false">
-                      <div>
-                        <h3>Nangkring Seblak <span class="stars">★★★★★</span></h3>
-                        <p>Proses produksi cepat, higienis, dan legalitas produk dibantu sampai tuntas. Penjualan kami
-                          meningkat pesat sejak bekerja sama dengan Sahabat Bangun Usaha.</p>
-                      </div>
-                    </div>
-                    <div class="testimonial-slide">
-                      <img src="images/Mahkota-Taiwan_0001_CIK Emam Snack Mascot Badge.webp" alt="Logo Cuanki Burahay" loading="lazy" draggable="false">
-                      <div>
-                        <h3>CikEmam <span class="stars">★★★★★</span></h3>
-                        <p>Proses produksi cepat, higienis, dan legalitas produk dibantu sampai tuntas. Penjualan kami
-                          meningkat pesat sejak bekerja sama dengan Sahabat Bangun Usaha.</p>
-                      </div>
 
+                    <div class="reveal">
+                      <h2 class="heading">KATA <span class="red">MEREKA</span></h2>
+                      <div class="testimonial-slider">
+                        <button type="button" class="client-nav-btn" id="testimonialPrev"
+                          aria-label="Testimoni sebelumnya">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6" />
+                          </svg>
+                        </button>
+                        <div class="testimonial">
+                          <div class="testimonial-viewport" id="testimonialViewport">
+                            <div class="testimonial-track" id="testimonialTrack">
+                              <div class="testimonial-slide">
+                                <img src="images/Mahkota-Taiwan.webp" alt="Logo Mahkota Taiwan" loading="lazy"
+                                  draggable="false">
+                                <div>
+                                  <h3>MAHKOTA TAIWAN <span class="stars">★★★★★</span></h3>
+                                  <p>Terima kasih SBU sudah hadir membantu kami untuk mengekspor jajanan Indonesia ke
+                                    Taiwan. Untuk
+                                    ketahanan produk dan rasa kami sangat puas sekali dengan SBU. Dan soal harga sangat
+                                    ramah bagi
+                                    pelaku UMKM seperti kita.</p>
+                                </div>
+                              </div>
+                              <div class="testimonial-slide">
+                                <img src="images/Rasa-Nusantara.webp" alt="Logo Rasa Nusantara" loading="lazy"
+                                  draggable="false">
+                                <div>
+                                  <h3>RASA NUSANTARA <span class="stars">★★★★★</span></h3>
+                                  <p>Pelayanan maklon SBU sangat profesional dari pengembangan resep hingga kemasan siap
+                                    jual.
+                                    Kualitas produk konsisten dan timnya sangat responsif membantu kebutuhan brand kami.
+                                  </p>
+                                </div>
+                              </div>
+                              <div class="testimonial-slide">
+                                <img src="images/Mahkota-Taiwan_0000_ChatGPT Image Nov 27_ 2026_ 11_13_12 AM.webp"
+                                  alt="Logo Cuanki Burahay" loading="lazy" draggable="false">
+                                <div>
+                                  <h3>Nangkring Seblak <span class="stars">★★★★★</span></h3>
+                                  <p>Proses produksi cepat, higienis, dan legalitas produk dibantu sampai tuntas.
+                                    Penjualan kami
+                                    meningkat pesat sejak bekerja sama dengan Sahabat Bangun Usaha.</p>
+                                </div>
+                              </div>
+                              <div class="testimonial-slide">
+                                <img src="images/Mahkota-Taiwan_0001_CIK Emam Snack Mascot Badge.webp"
+                                  alt="Logo Cuanki Burahay" loading="lazy" draggable="false">
+                                <div>
+                                  <h3>CikEmam <span class="stars">★★★★★</span></h3>
+                                  <p>Proses produksi cepat, higienis, dan legalitas produk dibantu sampai tuntas.
+                                    Penjualan kami
+                                    meningkat pesat sejak bekerja sama dengan Sahabat Bangun Usaha.</p>
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <button type="button" class="client-nav-btn" id="testimonialNext"
+                          aria-label="Testimoni berikutnya">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6" />
+                          </svg>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <button type="button" class="client-nav-btn" id="testimonialNext" aria-label="Testimoni berikutnya">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+              </section>
 
-    <!-- KONTAK -->
-    <section class="section-sm" id="kontak">
-      <div class="container">
-        <div class="contact-wrap reveal">
-          <div class="contact-title">
-            <p class="eyebrow">GET IN TOUCH</p>
-            <h2>Connect With Us</h2>
-          </div>
-          <div class="contact-details">
-            <div>
-              <span class="contact-label">OFFICE ADDRESS</span>
-              <a class="contact-row"
-                href="https://www.google.com/maps/place/Nangkring+Seblak+(Cimahi)/@-6.8773095,107.5577419,17z/data=!4m6!3m5!1s0x2e68e5da5903d18d:0x9833da1cb01a7fef!8m2!3d-6.8769792!4d107.5595713!16s%2Fg%2F11sc_nq92j?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"
-                target="_blank" rel="noopener">
-                <span class="c-icon"><img src="logos/Logo_0003_pin_1_.webp" alt=""></span>
-                <span class="c-text">Jln. Pesantren No.137, Cibabat,<br>Kec. Cimahi Utara,<br>Kota Cimahi,<br>Jawa Barat
-                  40513</span>
-                <span class="c-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg></span>
-              </a>
-            </div>
+              <!-- KONTAK -->
+              <section class="section-sm" id="kontak">
+                <div class="container">
+                  <div class="contact-wrap reveal">
+                    <div class="contact-title">
+                      <p class="eyebrow">GET IN TOUCH</p>
+                      <h2>Connect With Us</h2>
+                    </div>
+                    <div class="contact-details">
+                      <div>
+                        <span class="contact-label">OFFICE ADDRESS</span>
+                        <a class="contact-row"
+                          href="https://www.google.com/maps/place/Nangkring+Seblak+(Cimahi)/@-6.8773095,107.5577419,17z/data=!4m6!3m5!1s0x2e68e5da5903d18d:0x9833da1cb01a7fef!8m2!3d-6.8769792!4d107.5595713!16s%2Fg%2F11sc_nq92j?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D"
+                          target="_blank" rel="noopener">
+                          <span class="c-icon"><img src="logos/Logo_0003_pin_1_.webp" alt=""></span>
+                          <span class="c-text">Jln. Pesantren No.137, Cibabat,<br>Kec. Cimahi Utara,<br>Kota
+                            Cimahi,<br>Jawa Barat
+                            40513</span>
+                          <span class="c-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              <polyline points="15 3 21 3 21 9" />
+                              <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg></span>
+                        </a>
+                      </div>
 
-            <div>
-              <span class="contact-label">CONTACT</span>
-              <a class="contact-row" href="https://instagram.com/sahabatbangunusaha" target="_blank" rel="noopener">
-                <span class="c-icon"><img src="logos/Logo_0002_instagram_2_.webp" alt=""></span>
-                <span class="c-text">sahabatbangunusaha</span>
-                <span class="c-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg></span>
-              </a>
-              <a class="contact-row" style="margin-top:8px" href="https://www.tiktok.com/@sahabatbangunusaha"
-                target="_blank" rel="noopener">
-                <span class="c-icon"><img src="logos/Logo_0001_tik-tok_1_.webp" alt=""></span>
-                <span class="c-text">sahabatbangunusaha</span>
-                <span class="c-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg></span>
-              </a>
-              <a class="contact-row" style="margin-top:8px" href="https://wa.me/6285780158015" target="_blank"
-                rel="noopener">
-                <span class="c-icon"><img src="logos/Logo_0000_whatsapp.webp" alt=""></span>
-                <span class="c-text">0857-8015-8015</span>
-                <span class="c-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg></span>
-              </a>
-            </div>
+                      <div>
+                        <span class="contact-label">CONTACT</span>
+                        <a class="contact-row" href="https://instagram.com/sahabatbangunusaha" target="_blank"
+                          rel="noopener">
+                          <span class="c-icon"><img src="logos/Logo_0002_instagram_2_.webp" alt=""></span>
+                          <span class="c-text">sahabatbangunusaha</span>
+                          <span class="c-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              <polyline points="15 3 21 3 21 9" />
+                              <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg></span>
+                        </a>
+                        <a class="contact-row" style="margin-top:8px" href="https://www.tiktok.com/@sahabatbangunusaha"
+                          target="_blank" rel="noopener">
+                          <span class="c-icon"><img src="logos/Logo_0001_tik-tok_1_.webp" alt=""></span>
+                          <span class="c-text">sahabatbangunusaha</span>
+                          <span class="c-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              <polyline points="15 3 21 3 21 9" />
+                              <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg></span>
+                        </a>
+                        <a class="contact-row" style="margin-top:8px" href="https://wa.me/6285780158015" target="_blank"
+                          rel="noopener">
+                          <span class="c-icon"><img src="logos/Logo_0000_whatsapp.webp" alt=""></span>
+                          <span class="c-text">0857-8015-8015</span>
+                          <span class="c-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              <polyline points="15 3 21 3 21 9" />
+                              <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg></span>
+                        </a>
+                      </div>
 
-            <div class="contact-footer">Mulai perjalanan produk Anda bersama mitra maklon profesional.</div>
-          </div>
-        </div>
-      </div>
-    </section>
+                      <div class="contact-footer">Mulai perjalanan produk Anda bersama mitra maklon profesional.</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
   </main>
 
   <!--
